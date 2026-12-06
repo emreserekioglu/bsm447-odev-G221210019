@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+.env
+.env.local
+*.jks
+*.keystore
+.DS_Store
