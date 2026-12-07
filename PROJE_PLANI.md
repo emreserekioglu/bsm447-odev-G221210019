@@ -36,3 +36,11 @@ Her gün yapılan gerçek değişiklik kısa ve açıklayıcı bir commit mesaj�
 ## Codex ile çalışma
 
 Her günün değişikliği için ilgili dosya, değişiklik gerekçesi, veri akışı ve cihazda nasıl doğrulandığı bu plana kısa not olarak eklenir. Salim, committen önce farkı okur ve değişikliği kendi cümlesiyle açıklayarak sunuma hazırlanır.
+
+## 7 Aralık · Expo başlangıcı ve API denemesi
+
+- `index.ts`, Expo’nun `registerRootComponent` işlevi ile `App.tsx` bileşenini uygulamanın giriş noktası olarak kaydeder. `App.tsx` şu anda açılış başlığını gösterir. `app.json` uygulamanın adını ve Expo yapılandırmasını, `package-lock.json` ise bağımlılıkların çözümlenen sürümlerini tutar.
+- [6 Aralık Almanca gündem yanıtında](https://de.wikipedia.org/api/rest_v1/feed/featured/2026/12/06) `mostread.articles` altında 48 madde geldi. Her maddede `rank`, `titles.normalized`, `views`, `pageid`, `extract` ve mobil sayfa bağlantısı vardı. Sekiz maddede küçük görsel, bir maddede kısa açıklama eksikti. Liste ve Detay bu alanları isteğe bağlı ele alacak.
+- İlk maddenin API sırası 2 idi. Ekranda sıra göstermek için dizinin indeksini kullanmak yerine API’den gelen `rank` korunacak. Özet ve bağlantı gündem yanıtında bulunduğu için örnek yanıt ayrı bir detay isteği gerektirmedi.
+- Sunumda böyle anlatabilirim. “Expo önce App bileşenimi kaydediyor. Almanca gündem isteğinin yanıtında liste ve detay verileri birlikte geliyor. `pageid` kayıt kimliği, `rank` ise Vikipedi’nin yayımladığı sıra.”
+- TypeScript kontrolü ve Expo’nun Android/iOS JavaScript paketleme kontrolü geçti. Fiziksel telefonda Expo Go ile açılış testi bekliyor.

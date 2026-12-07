@@ -11,7 +11,16 @@ Almanca Vikipedi’nin günlük en çok okunan maddelerini listeleyen, madde öz
 
 ## Proje durumu
 
-İlk aşama kapsam ve uygulama planıdır. [Geliştirme ve sunum planı](PROJE_PLANI.md) API alanlarını, ekran akışını ve günlük hedefleri içerir.
+Expo SDK 58 ve TypeScript başlangıcı hazır. Açılış ekranı uygulamanın adını gösterir. [Geliştirme ve sunum planı](PROJE_PLANI.md) API alanlarını, ekran akışını ve günlük hedefleri içerir.
+
+## Yerelde çalıştırma
+
+```sh
+npm ci
+npm start
+```
+
+Metro ekranındaki QR kodu SDK 58 ile uyumlu Expo Go ile açın. TypeScript kontrolü için `npm run typecheck` çalıştırın.
 
 ## Teslim bağlantıları
 
