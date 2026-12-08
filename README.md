@@ -11,7 +11,7 @@ Almanca Vikipedi’nin günlük en çok okunan maddelerini listeleyen, madde öz
 
 ## Proje durumu
 
-Expo SDK 58 ve TypeScript başlangıcı hazır. Açılış ekranı uygulamanın adını gösterir. [Geliştirme ve sunum planı](PROJE_PLANI.md) API alanlarını, ekran akışını ve günlük hedefleri içerir.
+Liste ekranı Almanca Vikipedi’den günlük gündemi alır. Başlığa göre arama yapabilir, görüntülenme çubuklarını karşılaştırabilir ve “Daha fazla” ile 10 madde daha görebilirsiniz. [Geliştirme ve sunum planı](PROJE_PLANI.md) API alanlarını, ekran akışını ve günlük hedefleri içerir.
 
 ## Yerelde çalıştırma
 

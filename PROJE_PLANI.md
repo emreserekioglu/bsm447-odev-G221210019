@@ -2,9 +2,14 @@
 
 ## Veri akışı
 
-- Uygulama açıldığında Liste, `useEffect` içinde `fetch` ile `https://de.wikipedia.org/api/rest_v1/feed/featured/{YYYY}/{AA}/{GG}` adresinden dünün verisini alır. Dünün `mostread.articles` listesi boşsa bir önceki gün bir kez denenir. Ay ve yıl geçişleri test edilir.
-- Liste, `FlatList` ve anahtar olarak `String(pageid)` kullanır. Satırda `rank`, `titles.normalized`, `views` ve varsa `thumbnail.source` görünür. Görüntülenme çubuğu gündemin tamamındaki en yüksek değere oranlanır ve sayı `12,4 B` biçiminde kısaltılır.
-- `TextInput` büyük/küçük harften bağımsız arar. Arama sonuçlarının ilk 10’u görünür. “Daha fazla” her basışta 10 sonuç ekler. Yeni sorgu görünür sınırı 10’a döndürür.
+- Uygulama açılınca UTC’ye göre dünün tarihini hesaplayıp Almanca Vikipedi’nin günlük gündemini istiyorum. `mostread.articles` boşsa bir gün daha geri gidip son kez deniyorum. İstek başarısız olursa ekrandan tekrar deneyebiliyorum.
+- Gelen listeyi bellekte tutuyorum. Yazdığım metni ve tüm başlıkları küçük harfe çevirip eşleşmeleri buluyorum. Arama kutusu boşsa bütün maddeler eşleşiyor.
+- Önce filtreliyorum, sonra eşleşmelerin ilk 10’unu gösteriyorum. “Daha fazla” sınırı 10 artırıyor. Aramayı değiştirince sınır tekrar 10 oluyor. Bu iki işlem için API’ye yeniden gitmiyorum.
+- Her çubuğun yüzdesini `100 × maddenin görüntülenmesi / tüm gündemdeki en yüksek görüntülenme` ile hesaplıyorum. En yüksek değer sıfırsa yüzdeyi sıfır alıyorum. Arama ve sayfalama paydayı değiştirmiyor.
+- `FlatList` her satırı `pageid` ile tanıyor. Sırayı API’nin verdiği `rank` ile, sayıyı da örneğin `12,4 B` şeklinde gösteriyorum. Küçük görsel eksikse madde yine listede kalıyor.
+
+### Sonraki adımlar
+
 - React Navigation kök Stack, alt sekmeleri ve Detay ekranını barındırır. Liste ve Kaydedilenler sekmelerinden seçilen madde Detay’a `route.params` ile gider.
 - Detay, `description` ve `extract` alanlarını gösterir. “Vikipedi’de aç” geçerli `content_urls.mobile.page` bağlantısını açar. İlk canlı API kontrolünde bu alanların gündem yanıtındaki konumu ve kullanılabilirliği doğrulanır.
 - Kaydet ve çıkar işlemleri her iki sekmeye yansıyan kayıt durumunu günceller. Uygulama yeniden açıldığında kaydedilen maddeler AsyncStorage’dan geri yüklenir.
