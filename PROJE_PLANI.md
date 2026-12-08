@@ -8,11 +8,19 @@
 - Her çubuğun yüzdesini `100 × maddenin görüntülenmesi / tüm gündemdeki en yüksek görüntülenme` ile hesaplıyorum. En yüksek değer sıfırsa yüzdeyi sıfır alıyorum. Arama ve sayfalama paydayı değiştirmiyor.
 - `FlatList` her satırı `pageid` ile tanıyor. Sırayı API’nin verdiği `rank` ile, sayıyı da örneğin `12,4 B` şeklinde gösteriyorum. Küçük görsel eksikse madde yine listede kalıyor.
 
-### Sonraki adımlar
+### Liste → Detay
 
-- React Navigation kök Stack, alt sekmeleri ve Detay ekranını barındırır. Liste ve Kaydedilenler sekmelerinden seçilen madde Detay’a `route.params` ile gider.
-- Detay, `description` ve `extract` alanlarını gösterir. “Vikipedi’de aç” geçerli `content_urls.mobile.page` bağlantısını açar. İlk canlı API kontrolünde bu alanların gündem yanıtındaki konumu ve kullanılabilirliği doğrulanır.
-- Kaydet ve çıkar işlemleri her iki sekmeye yansıyan kayıt durumunu günceller. Uygulama yeniden açıldığında kaydedilen maddeler AsyncStorage’dan geri yüklenir.
+- Satıra dokunduğumda `Pressable` içindeki `onPress` çalışıyor. `navigation.navigate('Detay', { article: item })` ile seçtiğim maddeyi Detay ekranına gönderiyorum.
+- Detay’da `route.params.article` bana gündemden gelen aynı maddeyi veriyor. Başlığını, varsa açıklamasını ve özetini gösteriyorum. Geçerli mobil bağlantıyı “Vikipedi’de aç” ile açıyorum. Bunun için gündemi yeniden indirmiyorum.
+- Detay açıldığında Liste, gezinme yığınında kalıyor. Geri dönünce aynı Liste ekranındaki `query` ve `limit` değerleri korunuyor. Böylece aramam ve açtığım ek sonuçlar yerinde duruyor.
+
+### Kaydedilenler ve kalıcı veri
+
+- `App.tsx` içinde kök stack, alt sekmeleri ve ortak Detay ekranını tutuyor. Liste ve Kaydedilenler satırları aynı Detay’a maddeyi `route.params` ile gönderiyor.
+- `saved.tsx` içindeki `SavedProvider` iki sekmenin ve Detay’ın ortak kayıt durumunu tutuyor. Kaydet dersem maddeyi `pageid` ile ekliyor, çıkar dersem aynı kimliği siliyor. Aynı kimlik iki kez tutulmuyor.
+- Uygulama açılınca önce AsyncStorage kaydını okuyorum. Bu bitmeden düğmeyi açmıyorum ve boş liste yazmıyorum. Okunamayan veya bozuk veri için hata ve tekrar deneme gösteriyorum.
+- Her değişikliği hemen ortak duruma yansıtıp yazma kuyruğuna ekliyorum. Önceki yazma bitmeden sonraki başlamadığı için hızlı işlemlerde en son durum en son saklanıyor. Yazma başarısız olursa tekrar deneme bellekteki güncel listeyi yazıyor.
+- Yeniden açılışta kaydedilen başlık, açıklama, özet ve bağlantı cihazdaki veriden geliyor. Sekme ve Detay geçişleri gündem isteği başlatmıyor. Liste ekranda tutulduğu için arama ve görünür sınır korunuyor.
 
 ## Günlük commit hedefleri
 
@@ -49,3 +57,16 @@ Her günün değişikliği için ilgili dosya, değişiklik gerekçesi, veri ak�
 - İlk maddenin API sırası 2 idi. Ekranda sıra göstermek için dizinin indeksini kullanmak yerine API’den gelen `rank` korunacak. Özet ve bağlantı gündem yanıtında bulunduğu için örnek yanıt ayrı bir detay isteği gerektirmedi.
 - Sunumda böyle anlatabilirim. “Expo önce App bileşenimi kaydediyor. Almanca gündem isteğinin yanıtında liste ve detay verileri birlikte geliyor. `pageid` kayıt kimliği, `rank` ise Vikipedi’nin yayımladığı sıra.”
 - TypeScript kontrolü ve Expo’nun Android/iOS JavaScript paketleme kontrolü geçti. Fiziksel telefonda Expo Go ile açılış testi bekliyor.
+
+## 8 Aralık 2026 · Fiziksel telefon doğrulaması
+
+Kullanıcının fiziksel telefonda Expo Go ile yaptığı testte altı kontrolün tamamı geçti.
+
+- Liste açıldı, arama ve “Daha fazla” çalıştı.
+- Detay ekranından madde kaydedildi.
+- Kaydedilenler sekmesinden aynı Detay ekranı açıldı.
+- Expo Go tamamen kapatılıp yeniden açılınca kayıt korundu.
+- Kayıt çıkarılıp yeniden başlatılınca silinmiş kaldı.
+- Vikipedi bağlantısı tarayıcıda açıldı.
+
+Geliştirme ortamında çalıştırılan Expo Doctor, 20/20 kontrolden geçti. Telefon sonuçları kullanıcı gözlemlerine dayanıyor.

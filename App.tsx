@@ -1,13 +1,80 @@
 import { useEffect, useState } from 'react';
+import { createBottomTabNavigator, type BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import { type CompositeScreenProps, NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import {
-  ActivityIndicator, Button, FlatList, Image, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Alert, Button, FlatList, Image, Linking, Pressable, ScrollView,
+  StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { type Article, formatViews, loadAgenda } from './agenda';
 
+import { SavedProvider, useSaved } from './saved';
+
 const PAGE_SIZE = 10;
 
+type RootStackParams = {
+  Sekmeler: undefined;
+  Detay: { article: Article };
+};
+
+type TabParams = { Liste: undefined; Kaydedilenler: undefined };
+type TabProps<Name extends keyof TabParams> = CompositeScreenProps<
+  BottomTabScreenProps<TabParams, Name>,
+  NativeStackScreenProps<RootStackParams>
+>;
+const Tabs = createBottomTabNavigator<TabParams>();
+
+function TabScreens() {
+  return (
+    <Tabs.Navigator screenOptions={{ tabBarIcon: () => null }}>
+      <Tabs.Screen name="Liste" component={ListScreen} options={{ title: 'Vikipedi Gündemi', tabBarLabel: 'Liste' }} />
+      <Tabs.Screen name="Kaydedilenler" component={SavedScreen} />
+    </Tabs.Navigator>
+  );
+}
+
+function StorageNotice() {
+  const { error, retry } = useSaved();
+  return error ? <View style={styles.notice}><Text accessibilityRole="alert">{error}</Text><Button title="Tekrar dene" onPress={retry} /></View> : null;
+}
+
+function SavedScreen({ navigation }: TabProps<'Kaydedilenler'>) {
+  const { articles, ready } = useSaved();
+  return (
+    <View style={styles.screen}>
+      {ready ? <FlatList
+        data={articles}
+        keyExtractor={item => String(item.pageid)}
+        ListEmptyComponent={<Text>Henüz kayıt yok</Text>}
+        renderItem={({ item }) => (
+          <Pressable style={styles.row} accessibilityRole="button" onPress={() => navigation.navigate('Detay', { article: item })}>
+            <Text style={styles.articleTitle}>{item.titles.normalized}</Text>
+          </Pressable>
+        )}
+      /> : <ActivityIndicator accessibilityLabel="Kayıtlar yükleniyor" />}
+    </View>
+  );
+}
+
+const Stack = createNativeStackNavigator<RootStackParams>();
+
 export default function App() {
+  return (
+    <SavedProvider>
+      <NavigationContainer>
+        <StatusBar style="dark" />
+        <Stack.Navigator initialRouteName="Sekmeler">
+          <Stack.Screen name="Sekmeler" component={TabScreens} options={{ headerShown: false }} />
+          <Stack.Screen name="Detay" component={DetailScreen} options={{ headerBackTitle: 'Geri' }} />
+        </Stack.Navigator>
+        <StorageNotice />
+      </NavigationContainer>
+    </SavedProvider>
+  );
+}
+
+function ListScreen({ navigation }: TabProps<'Liste'>) {
   const [articles, setArticles] = useState<Article[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -34,8 +101,6 @@ export default function App() {
 
   return (
     <View style={styles.screen}>
-      <StatusBar style="dark" />
-      <Text accessibilityRole="header" style={styles.title}>Vikipedi Gündemi</Text>
       <Text style={styles.subtitle}>Almanca Vikipedi’nin en çok okunan maddeleri</Text>
       {status === 'loading' && <ActivityIndicator accessibilityLabel="Gündem yükleniyor" />}
       {status === 'error' && (
@@ -69,7 +134,11 @@ export default function App() {
               <Button title="Daha fazla" onPress={() => setLimit(value => value + PAGE_SIZE)} />
             ) : undefined}
             renderItem={({ item }) => (
-              <View style={styles.row}>
+              <Pressable
+                accessibilityRole="button"
+                style={styles.row}
+                onPress={() => navigation.navigate('Detay', { article: item })}
+              >
                 <Text style={styles.rank}>{item.rank}</Text>
                 <View style={styles.details}>
                   <Text style={styles.articleTitle}>{item.titles.normalized}</Text>
@@ -83,7 +152,7 @@ export default function App() {
                     <Image source={{ uri: item.thumbnail.source }} style={styles.thumbnail} />
                   )}
                 </View>
-              </View>
+              </Pressable>
             )}
           />
         </>
@@ -92,8 +161,56 @@ export default function App() {
   );
 }
 
+function wikipediaUrl(value?: string) {
+  if (!value) return;
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && url.hostname.endsWith('.wikipedia.org')) {
+      return url.href;
+    }
+  } catch {
+    // Geçersiz bağlantı için düğme gösterilmez.
+  }
+}
+
+function DetailScreen({ route }: NativeStackScreenProps<RootStackParams, 'Detay'>) {
+  const { article } = route.params;
+  const { articles: saved, ready, setSaved } = useSaved();
+  const isSaved = saved.some(item => item.pageid === article.pageid);
+  const description = article.description?.trim();
+  const extract = article.extract?.trim();
+  const url = wikipediaUrl(article.content_urls?.mobile?.page);
+
+  return (
+    <ScrollView style={styles.detailScreen} contentContainerStyle={styles.detailContent}>
+      <Text accessibilityRole="header" style={styles.title}>{article.titles.normalized}</Text>
+      {description ? <Text style={styles.description}>{description}</Text> : null}
+      {extract ? <Text style={styles.summary}>{extract}</Text> : null}
+      <Button
+        title={isSaved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+        disabled={!ready}
+        onPress={() => setSaved(article, !isSaved)}
+      />
+      {url && (
+        <Button title="Vikipedi’de aç" onPress={async () => {
+          try {
+            await Linking.openURL(url);
+          } catch {
+            Alert.alert('Bağlantı açılamadı', 'Vikipedi sayfasını açmak için tekrar deneyin.');
+          }
+        }} />
+      )}
+    </ScrollView>
+  );
+}
+
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F5F7FA', paddingHorizontal: 18, paddingTop: 60, paddingBottom: 30 },
+  notice: { padding: 12, backgroundColor: '#FFF1CC' },
+  screen: { flex: 1, backgroundColor: '#F5F7FA', paddingHorizontal: 18, paddingBottom: 30 },
+  detailScreen: { flex: 1, backgroundColor: '#F5F7FA' },
+  detailContent: { padding: 18, paddingBottom: 40, gap: 14 },
+  description: { color: '#40566D', fontSize: 17 },
+  summary: { color: '#102840', fontSize: 16, lineHeight: 24 },
   title: { color: '#102840', fontSize: 28, fontWeight: '700' },
   subtitle: { color: '#40566D', marginVertical: 10 },
   search: { backgroundColor: 'white', color: '#102840', borderWidth: 1, borderColor: '#7990A3', borderRadius: 8, padding: 12, marginBottom: 8 },

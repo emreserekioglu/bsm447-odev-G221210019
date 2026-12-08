@@ -3,6 +3,9 @@ export type Article = {
   rank: number;
   titles: { normalized: string };
   views: number;
+  description?: string;
+  extract?: string;
+  content_urls?: { mobile?: { page?: string } };
   thumbnail?: { source: string };
 };
 
