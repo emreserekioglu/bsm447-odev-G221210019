@@ -26,16 +26,14 @@
 
 | Tarih | Gün sonunda doğrulanacak iş |
 | --- | --- |
-| 6 Aralık | Atama, ekran akışı ve teslim planı |
-| 7 Aralık | Expo TypeScript başlangıcı ve cihazda açılış. Almanca API yanıt şeklinin doğrulanması |
-| 8 Aralık | Canlı API, tarih ve boş gün geri dönüşü. FlatList satırları |
-| 9 Aralık | Arama, 10’ar 10’ar gösterme ve görüntülenme çubukları |
-| 10 Aralık | Bottom Tab + Stack, Detay alanları ve dış bağlantı |
-| 11 Aralık | AsyncStorage ile kaydetme, çıkarma ve yeniden başlatma testi |
-| 12 Aralık | Uygulama adı ve simgesi, EAS preview APK üretimi ve kurulum |
-| 13 Aralık | Cihazda uçtan uca doğrulama, üç ekran görüntüsü ve kısa demo |
-| 14 Aralık | README’de APK ve demo bağlantılarının taze kurulumdan kontrolü, Expo Doctor ve sunum provası |
-| 15 Aralık | Son paketleme kontrolü ve teslim belgelerinin doğrulanması. Son günün commit’i ve OBİS yüklemesi 23.59’dan önce |
+| 6–8 Aralık | Yapıldı: atama ve ekran akışı, Expo TypeScript başlangıcı, canlı Almanca API, tarih ve boş gün geri dönüşü, FlatList, arama, 10’ar 10’ar gösterme, görüntülenme çubukları, Detay ve Kaydedilenler (özellikler 8 Aralık’ta bitti) |
+| 9 Aralık | EAS yapılandırması (`eas.json`, `android.package`) ve Expo Doctor raporu |
+| 10 Aralık | Uygulama simgesi ve adı |
+| 11 Aralık | Ekran görüntüleri: Liste, Detay, Kaydedilenler |
+| 12 Aralık | Nihai EAS preview APK üretimi ve README bağlantısı (kod dondurma günü) |
+| 13 Aralık | Ekran kaydı ve README bağlantısı |
+| 14 Aralık | Temiz kurulum ve Expo Doctor sonuçları |
+| 15 Aralık | Teslim durumu ve ZIP. Son commit ve OBİS yüklemesi 23.59’dan önce |
 
 Her gün yapılan gerçek değişiklik kısa ve açıklayıcı bir commit mesajıyla GitHub’a gönderilir. 6–15 Aralık arasında 10 farklı gün var. Android APK üretimi erkene alınır ve son kod değişirse yeni APK hazırlanır.
 
@@ -46,9 +44,9 @@ Her gün yapılan gerçek değişiklik kısa ve açıklayıcı bir commit mesaj�
 - Beş dakikada Liste → Detay → Kaydedilenler akışı gösterilir. Uygulama kapatılıp açılarak kaydın kaldığı kanıtlanır ve seçilen bir commit ilgili kod üzerinden açıklanır.
 - Kalan 2,5 dakikada Ek 3’ten çekilen değişiklik yardım almadan uygulanır ve cihazda gösterilir. Prova sırasında görünüm, state, liste, API, navigasyon ve kalıcı veri görevleri denenir.
 
-## Codex ile çalışma
+## Claude Code ile çalışma
 
-Her günün değişikliği için ilgili dosya, değişiklik gerekçesi, veri akışı ve cihazda nasıl doğrulandığı bu plana kısa not olarak eklenir. Salim, committen önce farkı okur ve değişikliği kendi cümlesiyle açıklayarak sunuma hazırlanır.
+Her günün değişikliği için ilgili dosya, değişiklik gerekçesi, veri akışı ve cihazda nasıl doğrulandığı bu plana kısa not olarak eklenir. Ben, committen önce farkı okurum ve değişikliği kendi cümlemle açıklayarak sunuma hazırlanırım.
 
 ## 7 Aralık · Expo başlangıcı ve API denemesi
 
@@ -70,3 +68,11 @@ Kullanıcının fiziksel telefonda Expo Go ile yaptığı testte altı kontrolü
 - Vikipedi bağlantısı tarayıcıda açıldı.
 
 Geliştirme ortamında çalıştırılan Expo Doctor, 20/20 kontrolden geçti. Telefon sonuçları kullanıcı gözlemlerine dayanıyor.
+
+## 9 Aralık 2026 · EAS yapılandırması
+
+- `eas.json` içinde `build.preview` profilini tanımladım. Dağıtımı `internal`, Android çıktısını `apk` olarak ayarladım. Böylece EAS mağazaya değil doğrudan kurulabilir bir APK üretir.
+- `app.json` içindeki `android.package` (`com.emreserekioglu.vikipedigundemi`) Android uygulama kimliğini sabitler. Telefonda kurulan APK bu kimlikle tanınır.
+- `extra.eas.projectId` bu commit’te yok. `eas init` ayrı bir commit’te eklenecek.
+- `npx expo config --type public` ve `npm run typecheck` geçti. Expo Doctor bu günde tamamlanamadı: 20 kontrolden ilki bitmeden 5 dakika sınırını aştı ve durduruldu. Sonuç raporu yok.
+- Telefonda doğrulanacak şey, EAS’in ürettiği deneme APK’nın kurulup Liste, Detay ve Kaydedilenler akışını açabilmesi.
