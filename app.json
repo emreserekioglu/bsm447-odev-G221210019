@@ -18,6 +18,12 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "cf6668f6-6d74-4f54-80d2-d0d3cee6e48a"
+      }
+    },
+    "owner": "emreserekioglu"
   }
 }
