@@ -76,3 +76,11 @@ Geliştirme ortamında çalıştırılan Expo Doctor, 20/20 kontrolden geçti. T
 - `extra.eas.projectId` bu commit’te yok. `eas init` ayrı bir commit’te eklenecek.
 - `npx expo config --type public` ve `npm run typecheck` geçti. Expo Doctor bu günde tamamlanamadı: 20 kontrolden ilki bitmeden 5 dakika sınırını aştı ve durduruldu. Sonuç raporu yok.
 - Telefonda doğrulanacak şey, EAS’in ürettiği deneme APK’nın kurulup Liste, Detay ve Kaydedilenler akışını açabilmesi.
+
+## 10 Aralık 2026 · Uygulama simgesi
+
+- Simgeyi kendim tasarladım: koyu lacivert (#102840) zemin üzerinde üç yatay çubuk. Çubuklar liste ekranındaki görüntülenme çubuklarından esinleniyor. Ödev simgenin bana ait olmasını istediği için varsayılan Expo simgesini kullanmadım.
+- Adaptive icon üç katmandan oluşuyor: ön plan (`android-icon-foreground.png`), arka plan (`android-icon-background.png`) ve tek renkli katman (`android-icon-monochrome.png`). Ana `icon.png` de aynı tasarımla güncellendi.
+- `app.json` içinde yalnızca `android.adaptiveIcon.backgroundColor` değerini `#E6F4FE`’ten `#102840`’a çevirdim. Ad, paket kimliği, simge yolları ve `extra` alanına dokunmadım.
+- `npx expo config --type public` ve `npm run typecheck` geçti.
+- Telefonda doğrulanacak şey: yeni APK veya Expo Go kurulumundan sonra ana ekranda yeni simgenin ve lacivert zeminin göründüğü.
