@@ -84,3 +84,9 @@ Geliştirme ortamında çalıştırılan Expo Doctor, 20/20 kontrolden geçti. T
 - `app.json` içinde yalnızca `android.adaptiveIcon.backgroundColor` değerini `#E6F4FE`’ten `#102840`’a çevirdim. Ad, paket kimliği, simge yolları ve `extra` alanına dokunmadım.
 - `npx expo config --type public` ve `npm run typecheck` geçti.
 - Telefonda doğrulanacak şey: yeni APK veya Expo Go kurulumundan sonra ana ekranda yeni simgenin ve lacivert zeminin göründüğü.
+
+## 11 Aralık 2026 · Ekran görüntüleri
+
+Liste, Detay ve Kaydedilenler ekranlarının görüntülerini telefonda Expo Go ile aldım. Üç PNG dosyasını `docs/` klasörüne koydum ve README’de “Teslim bağlantıları” bölümünün üstündeki “Ekran görüntüleri” başlığı altında üç sütunlu bir tabloda gösterdim. Üç dosya da 500 KB altında olduğu için küçültme yapmadım. Bu commit yalnızca görüntüleri, README’yi ve bu planı içeriyor; uygulama koduna dokunulmadı.
+
+- Sunumda nasıl anlatırım: “README’nin başında, uygulamanın gerçek telefon görüntülerini Liste, Detay ve Kaydedilenler sırasıyla görüyorsunuz.”

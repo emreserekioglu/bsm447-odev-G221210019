@@ -22,9 +22,15 @@ npm start
 
 Metro ekranındaki QR kodu SDK 58 ile uyumlu Expo Go ile açın. TypeScript kontrolü için `npm run typecheck` çalıştırın.
 
+## Ekran görüntüleri
+
+| Liste | Detay | Kaydedilenler |
+| --- | --- | --- |
+| ![Liste ekranı](docs/liste.png) | ![Detay ekranı](docs/detay.png) | ![Kaydedilenler ekranı](docs/kaydedilenler.png) |
+| Günlük gündemde arama yapılan ve görüntülenme çubuklarıyla sıralanan liste. | Seçilen maddenin başlığını, özetini ve Vikipedi bağlantısını gösteren ekran. | Cihazda AsyncStorage ile saklanan maddelerin listesi. |
+
 ## Teslim bağlantıları
 
-- Liste, Detay ve Kaydedilenler ekran görüntüleri · cihaz testi sonrası eklenecek.
 - Android APK bağlantısı · EAS preview build kurulup doğrulandıktan sonra eklenecek.
 - Üç ekranı gösteren en fazla 1 dakikalık ekran kaydı · son sürümden eklenecek.
 
