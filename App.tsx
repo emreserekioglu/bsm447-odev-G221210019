@@ -78,6 +78,7 @@ function ListScreen({ navigation }: TabProps<'Liste'>) {
   const [articles, setArticles] = useState<Article[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
+  const [reason, setReason] = useState('');
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(PAGE_SIZE);
 
@@ -87,8 +88,10 @@ function ListScreen({ navigation }: TabProps<'Liste'>) {
       if (controller.signal.aborted) return;
       setArticles(items);
       setStatus('ready');
-    }).catch(() => {
-      if (!controller.signal.aborted) setStatus('error');
+    }).catch(error => {
+      if (controller.signal.aborted) return;
+      setReason(error instanceof Error ? error.message : String(error));
+      setStatus('error');
     });
     return () => controller.abort();
   }, [attempt]);
@@ -106,7 +109,9 @@ function ListScreen({ navigation }: TabProps<'Liste'>) {
       {status === 'error' && (
         <View>
           <Text>Gündem yüklenemedi.</Text>
+          {reason !== '' && <Text style={{ fontSize: 12, color: '#40566D' }}>{reason}</Text>}
           <Button title="Tekrar dene" onPress={() => {
+            setReason('');
             setStatus('loading');
             setAttempt(value => value + 1);
           }} />

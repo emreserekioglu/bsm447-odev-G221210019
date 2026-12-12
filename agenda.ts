@@ -18,9 +18,15 @@ export async function loadAgenda(signal: AbortSignal): Promise<Article[]> {
     const path = date.toISOString().slice(0, 10).replace(/-/g, '/');
     const response = await fetch(
       'https://de.wikipedia.org/api/rest_v1/feed/featured/' + path,
-      { signal },
+      {
+        signal,
+        headers: {
+          'User-Agent': 'VikipediGundemi/1.0 (BSM447 odev; https://github.com/emreserekioglu/bsm447-odev-G221210019)',
+          Accept: 'application/json',
+        },
+      },
     );
-    if (!response.ok) throw new Error('Gündem alınamadı.');
+    if (!response.ok) throw new Error(`Gündem alınamadı (HTTP ${response.status}).`);
     const feed: Feed = await response.json();
     const articles = feed.mostread?.articles ?? [];
     if (articles.length > 0) return articles;

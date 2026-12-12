@@ -90,3 +90,9 @@ Geliştirme ortamında çalıştırılan Expo Doctor, 20/20 kontrolden geçti. T
 Liste, Detay ve Kaydedilenler ekranlarının görüntülerini telefonda Expo Go ile aldım. Üç PNG dosyasını `docs/` klasörüne koydum ve README’de “Teslim bağlantıları” bölümünün üstündeki “Ekran görüntüleri” başlığı altında üç sütunlu bir tabloda gösterdim. Üç dosya da 500 KB altında olduğu için küçültme yapmadım. Bu commit yalnızca görüntüleri, README’yi ve bu planı içeriyor; uygulama koduna dokunulmadı.
 
 - Sunumda nasıl anlatırım: “README’nin başında, uygulamanın gerçek telefon görüntülerini Liste, Detay ve Kaydedilenler sırasıyla görüyorsunuz.”
+
+## 12 Aralık 2026 · APK'da gündem isteği hatası
+
+APK'yı Android telefona kurunca Liste ekranı "Gündem yüklenemedi" dedi. Aynı kod Expo Go'da çalışıyor ve API adresi tarayıcıda açılıyor, bu yüzden nedeni kesin bilmiyorum. Olası neden olarak, Wikimedia'nın genel User-Agent'li istekleri reddetmesini düşünüyorum, ama bu yalnızca bir varsayım. `agenda.ts` içindeki isteğe User-Agent ve Accept başlıkları ekledim, HTTP hatasında durum kodunu da mesaja kattım. Liste ekranı artık hatanın nedenini "Gündem yüklenemedi." metninin altında gösteriyor. Düzeltmenin işe yarayıp yaramadığını yeni APK'da doğrulayacağım.
+
+- Sunumda nasıl anlatırım: "APK'da istek başarısız olunca nedenini görebilmek için hata mesajını ekrana ekledim ve isteğe uygulamayı tanıtan bir User-Agent başlığı koydum. Bunun gerçek neden olup olmadığını yeni APK'da test edeceğim."
