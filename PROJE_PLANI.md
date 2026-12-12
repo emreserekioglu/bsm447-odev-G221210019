@@ -96,3 +96,9 @@ Liste, Detay ve Kaydedilenler ekranlarının görüntülerini telefonda Expo Go 
 APK'yı Android telefona kurunca Liste ekranı "Gündem yüklenemedi" dedi. Aynı kod Expo Go'da çalışıyor ve API adresi tarayıcıda açılıyor, bu yüzden nedeni kesin bilmiyorum. Olası neden olarak, Wikimedia'nın genel User-Agent'li istekleri reddetmesini düşünüyorum, ama bu yalnızca bir varsayım. `agenda.ts` içindeki isteğe User-Agent ve Accept başlıkları ekledim, HTTP hatasında durum kodunu da mesaja kattım. Liste ekranı artık hatanın nedenini "Gündem yüklenemedi." metninin altında gösteriyor. Düzeltmenin işe yarayıp yaramadığını yeni APK'da doğrulayacağım.
 
 - Sunumda nasıl anlatırım: "APK'da istek başarısız olunca nedenini görebilmek için hata mesajını ekrana ekledim ve isteğe uygulamayı tanıtan bir User-Agent başlığı koydum. Bunun gerçek neden olup olmadığını yeni APK'da test edeceğim."
+
+## 12 Aralık 2026 · Nihai APK ve kod dondurma
+
+İlk APK'da gündem isteği hata verdiği için User-Agent düzeltmesinden sonra APK'yı yeniden aldım. Yeni APK'yı Android telefona kurup Liste, Detay, Kaydedilenler, kalıcılık ve Vikipedi bağlantısı akışını denedim. Akış sorunsuz çalıştı ve bağlantı gizli pencerede giriş istemeden açıldı. Bundan sonra kodu dondurdum. Kod değişirse APK'nın yeniden alınması gerekir. Bozuk çıkan `node_modules` klasörünü silip `npm ci` ile yeniden kurdum, `package-lock.json` değişmedi.
+
+- Sunumda nasıl anlatırım: "Hatayı düzelttikten sonra yeni APK'yı telefonda baştan sona denedim ve README'ye bu APK'nın bağlantısını koydum. Bu noktadan sonra kodu dondurdum."

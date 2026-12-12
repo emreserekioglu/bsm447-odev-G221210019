@@ -15,6 +15,7 @@
 - Her değişiklik için `PROJE_PLANI.md` içine kısa bir günlük not ekle ve “sunumda nasıl anlatırım” cümlesi yaz.
 - Commit mesajları kısa ve açıklayıcı Türkçe olmalı. “update”, “fix” gibi genel mesajlar kullanma.
 - Commit öncesi `npm run typecheck` geçmelidir.
+- Commit mesajlarına Co-Authored-By veya başka bir Claude/Anthropic atıf satırı ekleme.
 
 ## Teslim
 - Son teslim: 15 Aralık 2026, 23.59. Dosya: `G221210019_BSM447.zip`.

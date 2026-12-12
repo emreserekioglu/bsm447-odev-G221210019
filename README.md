@@ -31,7 +31,7 @@ Metro ekranındaki QR kodu SDK 58 ile uyumlu Expo Go ile açın. TypeScript kont
 
 ## Teslim bağlantıları
 
-- Android APK bağlantısı · EAS preview build kurulup doğrulandıktan sonra eklenecek.
+- Android APK · https://expo.dev/accounts/emreserekioglu/projects/vikipedi-gundemi/builds/8825377d-8082-4341-ba6e-0c46e1cfde5d (EAS preview build, sürüm 1.0.0)
 - Üç ekranı gösteren en fazla 1 dakikalık ekran kaydı · son sürümden eklenecek.
 
 
